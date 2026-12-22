@@ -7,7 +7,7 @@
   },
   "scripts": {
     "index": "node scripts/build-index.mjs",
-    "dev": "npm run index && astro dev",
+    "dev": "node scripts/dev.mjs",
     "build": "npm run index && astro build",
     "preview": "astro preview",
     "test": "node --test \"test/*.test.mjs\"",

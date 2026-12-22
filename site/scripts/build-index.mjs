@@ -335,15 +335,20 @@ function frontmatter(source, path) {
 
 // --- CLI ---------------------------------------------------------------------------
 
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+/** Builds the index and writes it for the site. Throws if the catalog is invalid. */
+export function writeIndex() {
   const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const out = resolve(process.env.CATALOG_FILE ?? join(site, 'src/data/catalog.json'));
+  const { index, warnings } = buildIndex(process.env.CATALOG_ROOT ?? resolve(site, '..'));
+  for (const warning of warnings) console.warn(`${process.env.GITHUB_ACTIONS ? '::warning::' : 'WARN: '}${warning}`);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, JSON.stringify(index, null, 2) + '\n');
+  console.log(`Indexed ${index.artifacts.length} artifacts from ${index.plugins.length} plugins`);
+}
+
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const { index, warnings } = buildIndex(process.env.CATALOG_ROOT ?? resolve(site, '..'));
-    for (const warning of warnings) console.warn(`${process.env.GITHUB_ACTIONS ? '::warning::' : 'WARN: '}${warning}`);
-    mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(out, JSON.stringify(index, null, 2) + '\n');
-    console.log(`Indexed ${index.artifacts.length} artifacts from ${index.plugins.length} plugins`);
+    writeIndex();
   } catch (error) {
     console.error(`ERROR: ${error.message}`);
     process.exit(1);
