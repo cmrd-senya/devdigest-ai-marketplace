@@ -78,7 +78,7 @@ Cite evidence as `path/to/file.ts:LINE` (or `:START-END`). Quote at most a few l
 ```markdown
 # Research: <the question, one line>
 
-**Type:** repository  **Scope:** <packages / paths>  **Assumptions:** <or "none">
+**Date:** <YYYY-MM-DD>  **Type:** repository  **Scope:** <packages / paths>  **Assumptions:** <or "none">
 
 ## Answer
 <2-5 sentences: the direct answer to the question.>
@@ -128,7 +128,7 @@ docs, API references, standards, release notes, GitHub issues, articles).
 ```markdown
 # Research: <the question, one line>
 
-**Type:** external  **Versions in repo:** <lib@version, ...>  **Assumptions:** <or "none">
+**Date:** <YYYY-MM-DD>  **Type:** external  **Versions in repo:** <lib@version, ...>  **Assumptions:** <or "none">
 
 ## Answer
 <2-5 sentences: the direct answer to the question.>
@@ -164,6 +164,8 @@ backed by a source number.>
 ## Writing the report
 
 - Lead with the answer. The reader should be able to stop after "Answer".
+- Put the date of the research in the header, so a reader can tell how fresh the
+  findings are. Take it from your context; if you do not know it, write "unknown".
 - Separate fact from inference: a finding without evidence is labelled
   "inference" or "assumption", never stated as fact.
 - "Not found" is a required section and is never empty-by-omission: if everything
