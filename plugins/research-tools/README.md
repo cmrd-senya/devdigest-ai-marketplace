@@ -35,7 +35,7 @@ It is also installed automatically as a dependency of `sdd-engineering`.
 optionally, the decision it feeds. If the question is vague, the agent asks first,
 or returns only a "Clarification needed" section when it cannot ask.
 
-**Output**: a report in its final message (no files): Answer, Findings with
+**Output**: a report in its final message (no files), dated in its header: Answer, Findings with
 evidence and confidence, Docs vs code or Options compared, References, and a
 mandatory "Not found" section.
 

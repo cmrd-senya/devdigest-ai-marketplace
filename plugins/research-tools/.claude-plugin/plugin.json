@@ -1,6 +1,6 @@
 {
   "name": "research-tools",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Read-only researcher agent: answers a concrete question about the codebase or external docs with an evidence-backed report (path:line or dated URLs).",
   "author": {
     "name": "Aleksandr Varnin",
