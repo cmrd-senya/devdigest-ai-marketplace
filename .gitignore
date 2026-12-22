@@ -1,0 +1,15 @@
+# IDEs
+.idea/
+.vscode/
+
+# claude plugin eval reports
+results/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# CI downloads
+gitleaks
+gitleaks_*.tar.gz
+
+.DS_Store

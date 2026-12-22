@@ -1,0 +1,11 @@
+{
+  "name": "marketplace-tools",
+  "version": "0.1.0",
+  "description": "Helpers for developing plugins in the devdigest-ai marketplace: scaffold a new plugin that follows the team guidelines.",
+  "author": {
+    "name": "Aleksandr Varnin",
+    "url": "https://github.com/cmrd-senya"
+  },
+  "repository": "https://github.com/cmrd-senya/devdigest-ai-marketplace",
+  "keywords": ["marketplace", "scaffolding"]
+}

@@ -1,0 +1,16 @@
+# Review rules for the devdigest-ai marketplace. Later rules win.
+# Add teammates (or a team such as @org/ai-platform) next to the owner below.
+
+*                       @cmrd-senya
+
+# Code that runs on users' machines with their full permissions: see docs/SECURITY.md.
+/plugins/*/hooks/       @cmrd-senya
+/plugins/*/.mcp.json    @cmrd-senya
+/plugins/*/.lsp.json    @cmrd-senya
+/plugins/*/bin/         @cmrd-senya
+/plugins/*/scripts/     @cmrd-senya
+
+# CI and the review rules themselves.
+/.github/               @cmrd-senya
+/scripts/               @cmrd-senya
+/CODEOWNERS             @cmrd-senya
