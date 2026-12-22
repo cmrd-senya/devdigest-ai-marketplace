@@ -1,5 +1,6 @@
 import { artifacts } from '#catalog';
-import { countText, issueUrl, MATCH_LABEL, TYPE_MANY } from '../lib/format.js';
+import { t } from '../i18n/index.js';
+import { countText, issueUrl } from '../lib/format.js';
 import { normalize } from '../lib/query.js';
 import { createSearch, matchedField } from '../lib/search.js';
 import { EMPTY, readState, writeState } from '../lib/state.js';
@@ -40,14 +41,15 @@ function highlight(node, text, words) {
 function render() {
   const found = search(state);
   autoTypes = found.autoTypes;
-  const names = (types) => types.map((t) => TYPE_MANY[t]).join(', ');
+  const names = (types) => types.map((type) => t(`type.many.${type}`)).join(', ');
   const hasFilters = state.types.length + state.categories.length + state.tags.length > 0;
   const n = found.results.length;
 
   list.replaceChildren(...found.results.map(({ artifact, fields }) => {
     const { el, where, fields: nodes } = cards.get(artifact.id);
     nodes.forEach(({ node, name, text }) => highlight(node, text, fields[name]));
-    where.textContent = MATCH_LABEL[matchedField(fields)] ?? '';
+    const field = matchedField(fields);
+    where.textContent = field ? t(`search.match.${field}`) : '';
     return el;
   }));
   list.hidden = n === 0;
@@ -56,9 +58,9 @@ function render() {
   $('#clear').hidden = !state.q;
   $('#reset').hidden = !hasFilters;
   $('#auto').hidden = !autoTypes.length;
-  $('#auto span').textContent = `Із запиту: лише ${names(autoTypes)}`;
-  $('#auto').setAttribute('aria-label', `Зняти фільтр із запиту: лише ${names(autoTypes)}`);
-  $('#missed').textContent = found.missedTypes.length ? `Серед «${names(found.missedTypes)}» збігів немає, тому показано всі типи.` : '';
+  $('#auto span').textContent = t('filter.auto', { types: names(autoTypes) });
+  $('#auto').setAttribute('aria-label', t('filter.removeAuto', { types: names(autoTypes) }));
+  $('#missed').textContent = found.missedTypes.length ? t('filter.missed', { types: names(found.missedTypes) }) : '';
 
   for (const el of filters) {
     const active = el.dataset.filter === 'types' ? found.activeTypes : state[el.dataset.filter];
@@ -66,14 +68,13 @@ function render() {
   }
   for (const el of panels) {
     const count = state[el.dataset.panel].length;
-    const label = el.querySelector('span');
-    label.dataset.label ??= label.textContent;
-    label.textContent = label.dataset.label + (count ? `: ${count}` : '');
+    const label = t(`filter.${el.dataset.panel}`);
+    el.querySelector('span').textContent = count ? t('filter.withCount', { label, count }) : label;
   }
 
   const q = state.q.trim();
   $('#empty').hidden = n > 0;
-  $('#empty h2').textContent = q ? `За запитом «${q}» нічого немає` : 'З такими фільтрами нічого немає';
+  $('#empty h2').textContent = q ? t('empty.forQuery', { query: q }) : t('empty.forFilters');
   $('#suggest').href = issueUrl(q);
 }
 

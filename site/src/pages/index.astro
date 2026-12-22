@@ -2,42 +2,43 @@
 import { artifacts } from '#catalog';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
+import { t } from '../i18n/index.js';
 import Layout from '../layouts/Layout.astro';
-import { countText, issueUrl, TYPE_MANY } from '../lib/format.js';
+import { countText, issueUrl } from '../lib/format.js';
 import { TYPES } from '../lib/search.js';
 
 const sorted = [...artifacts].sort((a, b) => TYPES.indexOf(a.type) - TYPES.indexOf(b.type));
 const unique = (values) => [...new Set(values.filter(Boolean))].sort();
 const panels = [
-  { key: 'categories', label: 'Категорія', values: unique(artifacts.map((a) => a.category)) },
-  { key: 'tags', label: 'Теги', values: unique(artifacts.flatMap((a) => a.tags)) }
+  { key: 'categories', values: unique(artifacts.map((a) => a.category)) },
+  { key: 'tags', values: unique(artifacts.flatMap((a) => a.tags)) }
 ];
 ---
-<Layout title="Каталог devdigest-ai" description="Плагіни, skills, агенти, хуки та MCP-сервери маркетплейсу devdigest-ai.">
+<Layout title={t('site.title')} description={t('site.description')}>
 <div class="band js-only">
 <search class="wrap band-inner">
-<h1><label for="q">Що вам треба зробити?</label></h1>
+<h1><label for="q">{t('search.label')}</label></h1>
 <div class="ask">
-<input id="q" type="text" autocomplete="off" maxlength="200" enterkeyhint="search" aria-describedby="q-hint" placeholder="напр., створити плагін">
-<button type="button" id="clear" aria-label="Очистити запит" hidden><Icon name="close" size={24} stroke={2} /></button>
+<input id="q" type="text" autocomplete="off" maxlength="200" enterkeyhint="search" aria-describedby="q-hint" placeholder={t('search.placeholder')}>
+<button type="button" id="clear" aria-label={t('search.clear')} hidden><Icon name="close" size={24} stroke={2} /></button>
 </div>
-<p id="q-hint">Пишіть звичайними словами, українською або англійською.</p>
+<p id="q-hint">{t('search.hint')}</p>
 </search>
 </div>
-<noscript><div class="wrap noscript"><h1>Каталог devdigest-ai</h1><p>Пошук, фільтри й копіювання команд працюють лише з JavaScript. Нижче повний список.</p></div></noscript>
+<noscript><div class="wrap noscript"><h1>{t('site.title')}</h1><p>{t('site.noScript')}</p></div></noscript>
 
 <main class="wrap home">
 <div class="filters js-only">
 <div class="filter-row">
-<div role="group" aria-label="Тип" class="pills">
-{TYPES.map((type) => <button type="button" class="pill" data-filter="types" data-value={type} aria-pressed="false"><Icon name={type} />{TYPE_MANY[type]}</button>)}
+<div role="group" aria-label={t('filter.type')} class="pills">
+{TYPES.map((type) => <button type="button" class="pill" data-filter="types" data-value={type} aria-pressed="false"><Icon name={type} />{t(`type.many.${type}`)}</button>)}
 </div>
 <div class="pills">
-{panels.map((p) => <button type="button" class="pill" data-panel={p.key} aria-expanded="false" aria-controls={`panel-${p.key}`}><span>{p.label}</span><Icon name="down" size={14} stroke={2.4} /></button>)}
+{panels.map((p) => <button type="button" class="pill" data-panel={p.key} aria-expanded="false" aria-controls={`panel-${p.key}`}><span>{t(`filter.${p.key}`)}</span><Icon name="down" size={14} stroke={2.4} /></button>)}
 </div>
 </div>
 {panels.map((p) => (
-<div role="group" id={`panel-${p.key}`} aria-label={p.label} class="pills panel" hidden>
+<div role="group" id={`panel-${p.key}`} aria-label={t(`filter.${p.key}`)} class="pills panel" hidden>
 {p.values.map((value) => <button type="button" class="pill mono" data-filter={p.key} data-value={value} aria-pressed="false">{value}</button>)}
 </div>
 ))}
@@ -46,7 +47,7 @@ const panels = [
 <div class="status">
 <p id="count" role="status">{countText(sorted.length, false)}</p>
 <button type="button" id="auto" class="auto" hidden><span></span><Icon name="close" size={14} stroke={2.4} /></button>
-<button type="button" id="reset" class="link" hidden>Скинути фільтри</button>
+<button type="button" id="reset" class="link" hidden>{t('filter.reset')}</button>
 <p id="missed" class="mute" role="status"></p>
 </div>
 
@@ -56,12 +57,12 @@ const panels = [
 
 <section id="empty" class="empty" hidden>
 <h2></h2>
-<p class="mute">Спробуйте інші слова або запропонуйте такий плагін. Відкриється чернетка issue з вашим запитом: перегляньте її та надішліть самі.</p>
+<p class="mute">{t('empty.text')}</p>
 <div class="pills">
-<a id="suggest" class="button" href={issueUrl('')} target="_blank" rel="noopener">Запропонувати плагін</a>
-<button type="button" id="show-all" class="pill tall">Показати весь каталог</button>
+<a id="suggest" class="button" href={issueUrl('')} target="_blank" rel="noopener">{t('empty.suggest')}</a>
+<button type="button" id="show-all" class="pill tall">{t('empty.showAll')}</button>
 </div>
-<p class="mute small">Потрібен доступ до приватного репозиторію: без нього GitHub покаже 404.</p>
+<p class="mute small">{t('empty.access')}</p>
 </section>
 </main>
 </Layout>

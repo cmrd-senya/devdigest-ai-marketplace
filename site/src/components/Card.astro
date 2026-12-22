@@ -1,20 +1,21 @@
 ---
 import Icon from './Icon.astro';
-import { describe, pageUrl, TYPE_ONE } from '../lib/format.js';
+import { t } from '../i18n/index.js';
+import { describe, pageUrl } from '../lib/format.js';
 
 const { artifact: a } = Astro.props;
 const text = describe(a);
 ---
 <article class="row" data-id={a.id}>
-<div class="row-type"><Icon name={a.type} />{TYPE_ONE[a.type]}</div>
+<div class="row-type"><Icon name={a.type} />{t(`type.one.${a.type}`)}</div>
 <div class="row-main">
 <h2><a href={pageUrl(import.meta.env.BASE_URL, a)} data-field="name">{a.name}</a></h2>
-<p data-field={text && 'text'}>{text ?? 'Опис відсутній'}</p>
+<p data-field={text && 'text'}>{text ?? t('artifact.noDescription')}</p>
 {a.tags.length > 0 && <div class="tags">{a.tags.map((tag) => <span data-field="tags">{tag}</span>)}</div>}
 </div>
 <div class="row-meta">
 <span class="mono">{a.plugin}</span>
-{a.version && <span>версія {a.version}</span>}
+{a.version && <span>{t('artifact.version', { version: a.version })}</span>}
 <span class="where"></span>
 </div>
 </article>

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildIndex } from '../scripts/build-index.mjs';
-import { issueUrl, plural } from '../src/lib/format.js';
+import { countText, issueUrl } from '../src/lib/format.js';
 import { parseQuery } from '../src/lib/query.js';
 import { createSearch, matchedField } from '../src/lib/search.js';
 import { readState, writeState } from '../src/lib/state.js';
@@ -102,7 +102,8 @@ test('the state survives a trip through the address', () => {
 });
 
 test('plural forms', () => {
-  assert.deepEqual([1, 2, 5, 11, 12, 21, 22, 111].map((n) => plural(n, 'a', 'b', 'c')), ['a', 'b', 'c', 'c', 'c', 'a', 'b', 'c']);
+  assert.deepEqual([1, 2, 5, 11, 12, 21, 22, 111].map((n) => countText(n, true).split(' ')[1]),
+    ['результат', 'результати', 'результатів', 'результатів', 'результатів', 'результат', 'результати', 'результатів']);
 });
 
 test('300 artifacts are searched in under 100 ms', () => {

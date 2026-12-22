@@ -18,7 +18,7 @@ export function createSearch(artifacts) {
     id: a.id,
     name: a.name,
     tags: a.tags.join(' '),
-    text: a.type === 'hook' ? '' : describe(a) ?? '', // "1 хук на цій події" must not answer to "1"
+    text: a.type === 'hook' ? '' : describe(a) ?? '', // the number of hooks must not answer to "1"
     meta: `${a.plugin} ${a.category ?? ''}`
   })));
 
@@ -83,5 +83,5 @@ export function createSearch(artifacts) {
   };
 }
 
-/** The most important field that matched, for "збіг у назві" on a card. */
+/** The most important field that matched, for the match label on a card. */
 export const matchedField = (fields) => FIELDS.find((f) => fields[f]?.size) ?? null;

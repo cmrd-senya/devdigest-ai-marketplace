@@ -1,8 +1,9 @@
 ---
 import { plugins } from '#catalog';
 import Icon from '../../components/Icon.astro';
+import { t } from '../../i18n/index.js';
 import Layout from '../../layouts/Layout.astro';
-import { anchor, describe, fileUrl, MARKETPLACE, REPO, treeUrl, TYPE_MANY } from '../../lib/format.js';
+import { anchor, describe, fileUrl, MARKETPLACE, REPO, treeUrl } from '../../lib/format.js';
 
 export function getStaticPaths() {
   return plugins.map((plugin) => ({ params: { name: plugin.name }, props: { plugin } }));
@@ -13,8 +14,8 @@ const names = new Set(plugins.map((other) => other.name));
 const base = import.meta.env.BASE_URL;
 
 const commands = [
-  ['Один раз: додати маркетплейс', `/plugin marketplace add ${REPO}`],
-  ['Встановити плагін', `/plugin install ${p.name}@${MARKETPLACE}`]
+  [t('install.addMarketplace'), `/plugin marketplace add ${REPO}`],
+  [t('install.installPlugin'), `/plugin install ${p.name}@${MARKETPLACE}`]
 ];
 const groups = ['skill', 'agent', 'hook', 'mcp']
   .map((type) => ({ type, items: p.components.filter((c) => c.type === type) }))
@@ -23,57 +24,57 @@ const items = (type) => p.components.filter((c) => c.type === type);
 const files = (paths) => paths.map((path) => ({ label: path.split('/').at(-1), url: fileUrl(path) }));
 
 const runs = [
-  items('hook').length && { title: 'Хуки', text: items('hook').map((h) => `${h.name}\u00a0×\u00a0${h.count}`).join(', '), links: files(p.runs.hookPaths) },
-  items('mcp').length && { title: 'MCP-сервери', text: items('mcp').map((m) => m.name).join(', '), links: files(p.runs.mcpPaths) },
-  p.runs.lsp && { title: 'LSP-сервери', text: 'є', links: [{ label: 'Код плагіна', url: treeUrl(p.path) }] },
-  p.runs.scripts && { title: 'Скрипти', text: 'є', links: [{ label: 'scripts/', url: treeUrl(`${p.path}/scripts`) }] },
-  p.runs.bin && { title: 'Виконувані файли', text: 'є', links: [{ label: 'bin/', url: treeUrl(`${p.path}/bin`) }] }
+  items('hook').length && { title: t('runs.hooks'), text: items('hook').map((h) => `${h.name}\u00a0×\u00a0${h.count}`).join(', '), links: files(p.runs.hookPaths) },
+  items('mcp').length && { title: t('runs.mcp'), text: items('mcp').map((m) => m.name).join(', '), links: files(p.runs.mcpPaths) },
+  p.runs.lsp && { title: t('runs.lsp'), text: t('runs.present'), links: [{ label: t('github.pluginSource'), url: treeUrl(p.path) }] },
+  p.runs.scripts && { title: t('runs.scripts'), text: t('runs.present'), links: [{ label: 'scripts/', url: treeUrl(`${p.path}/scripts`) }] },
+  p.runs.bin && { title: t('runs.bin'), text: t('runs.present'), links: [{ label: 'bin/', url: treeUrl(`${p.path}/bin`) }] }
 ].filter(Boolean);
 
 const links = [
   p.readme && ['README', fileUrl(`${p.path}/README.md`)],
   p.changelog && ['CHANGELOG', fileUrl(`${p.path}/CHANGELOG.md`)],
-  ['Код плагіна', treeUrl(p.path)]
+  [t('github.pluginSource'), treeUrl(p.path)]
 ].filter(Boolean);
 ---
-<Layout title={`${p.name} · каталог devdigest-ai`} description={p.description}>
+<Layout title={t('site.pageTitle', { page: p.name })} description={p.description}>
 <main class="wrap plugin">
-<a id="back" class="tap back" href={base}><Icon name="back" stroke={2} /><span>До каталогу</span></a>
+<a id="back" class="tap back" href={base}><Icon name="back" stroke={2} /><span>{t('plugin.back')}</span></a>
 <div class="intro">
 <h1 class="mono">{p.name}</h1>
-<p class="lead">{p.description ?? 'Опис відсутній'}</p>
+<p class="lead">{p.description ?? t('artifact.noDescription')}</p>
 <div class="facts">
-{p.version && <span>версія {p.version}</span>}
+{p.version && <span>{t('artifact.version', { version: p.version })}</span>}
 {p.category && <span>{p.category}</span>}
 {p.tags.length > 0 && <span>{p.tags.join(', ')}</span>}
 </div>
 </div>
 
 <section class="install">
-<h2>Встановлення</h2>
+<h2>{t('install.title')}</h2>
 {commands.map(([note, command]) => (
 <div class="command">
 <div><div class="note">{note}</div><code>{command}</code></div>
-<button type="button" class="copy js-only" data-copy={command} aria-label={`Копіювати: ${command}`}>Копіювати</button>
+<button type="button" class="copy js-only" data-copy={command} aria-label={t('install.copyCommand', { command })}>{t('install.copy')}</button>
 </div>
 ))}
-<p class="note">Команди та посилання на GitHub працюють лише з доступом до приватного репозиторію. Без нього GitHub показує 404.</p>
+<p class="note">{t('install.access')}</p>
 <p id="copied" class="sr-only" role="status"></p>
 </section>
 
 <div class="columns">
 <section class="inside">
-<h2>Що всередині</h2>
-{groups.length === 0 && <p class="mute">Плагін не містить skills, агентів, хуків і MCP-серверів.</p>}
+<h2>{t('plugin.contents')}</h2>
+{groups.length === 0 && <p class="mute">{t('plugin.noContents')}</p>}
 {groups.map(({ type, items }) => (
 <div class="group">
-<h3><Icon name={type} />{TYPE_MANY[type]}</h3>
+<h3><Icon name={type} />{t(`type.many.${type}`)}</h3>
 <div class="list">
 {items.map((c) => (
 <div class="component" id={anchor(c)}>
-<div class="component-head"><strong class="mono">{c.name}</strong><a class="tap small" href={fileUrl(c.path)} target="_blank" rel="noopener" aria-label={`Код ${c.name} у GitHub`}>Код у GitHub</a></div>
-<p>{describe(c) ?? 'Опис відсутній'}</p>
-{type === 'skill' && <p class="mute small">Виклик: <code>{`/${p.name}:${c.name}`}</code></p>}
+<div class="component-head"><strong class="mono">{c.name}</strong><a class="tap small" href={fileUrl(c.path)} target="_blank" rel="noopener" aria-label={t('plugin.sourceOf', { name: c.name })}>{t('plugin.source')}</a></div>
+<p>{describe(c) ?? t('artifact.noDescription')}</p>
+{type === 'skill' && <p class="mute small">{t('plugin.usage')} <code>{`/${p.name}:${c.name}`}</code></p>}
 </div>
 ))}
 </div>
@@ -83,7 +84,7 @@ const links = [
 
 <div class="aside">
 <section class="runs">
-<h2>Що запускається на вашій машині</h2>
+<h2>{t('runs.title')}</h2>
 {runs.map((r) => (
 <div class="run">
 <div class="component-head"><span>{r.title}</span><span class="run-links">{r.links.map((l) => <a class="tap small" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</span></div>
@@ -91,20 +92,20 @@ const links = [
 </div>
 ))}
 {runs.length > 0
-  ? <p class="mute small">Самі команди тут не показано. Перегляньте файли в GitHub перед встановленням.</p>
-  : <p>Плагін не містить хуків, серверів і скриптів. Skills та агенти однаково є інструкціями, за якими Claude діє від вашого імені.</p>}
+  ? <p class="mute small">{t('runs.commandsHidden')}</p>
+  : <p>{t('runs.nothing')}</p>}
 </section>
 {(p.engines || p.dependencies.length > 0) && (
 <section>
-<h2>Вимоги</h2>
+<h2>{t('requirements.title')}</h2>
 {p.engines && <div class="requirement"><span class="mute">Claude Code</span><span class="mono">{p.engines}</span></div>}
 {p.dependencies.length > 0 && (
-<div class="requirement"><span class="mute">Інші плагіни</span><span class="mono run-links">{p.dependencies.map((d) => names.has(d) ? <a href={`${base}plugins/${d}/`}>{d}</a> : <span>{d}</span>)}</span></div>
+<div class="requirement"><span class="mute">{t('requirements.plugins')}</span><span class="mono run-links">{p.dependencies.map((d) => names.has(d) ? <a href={`${base}plugins/${d}/`}>{d}</a> : <span>{d}</span>)}</span></div>
 )}
 </section>
 )}
 <section class="links">
-<h2>У GitHub</h2>
+<h2>{t('github.title')}</h2>
 {links.map(([label, url]) => <a class="tap" href={url} target="_blank" rel="noopener">{label}</a>)}
 </section>
 </div>

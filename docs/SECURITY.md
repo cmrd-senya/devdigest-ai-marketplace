@@ -76,7 +76,7 @@
 - Захист гілки `main`:
   - заборона force push і видалення;
   - обов'язковий PR з рев'ю від code owners;
-  - обов'язкові перевірки `claude plugin validate`, `Marketplace policy`, `Secret scan`.
+  - обов'язкові перевірки `claude plugin validate`, `Marketplace policy`, `Secret scan`, `Site build`, `Site tests`.
 - Захист тегів `*--v*`: створювати їх можуть лише maintainers.
 - Workflows мають права `contents: read`. Єдиний виняток: job публікації сайту в `site.yml` отримує `pages: write` та `id-token: write`. Ми не використовуємо `pull_request_target`, і сторонні actions закріплені за SHA (їх оновлює Dependabot).
 
