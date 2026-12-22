@@ -5,7 +5,7 @@ import { REDACTED, clip, excerpt, isSensitiveCall, redact } from './lib/redact.m
 // Secret-shaped strings are assembled here, never written as literals (D26).
 const j = (...p) => p.join('');
 const SAMPLES = {
-  'sk-ant': j('sk', '-ant-', 'api03', '-abcdEFGH1234'),
+  'sk-ant': j('sk', '-ant-', 'ap', 'i03', '-abcdEFGH1234'),
   'sk-': j('sk', '-', 'proj', 'ABCDEFGH12345678'),
   ghp: j('gh', 'p_', 'a1'.repeat(18)),
   gho: j('gh', 'o_', 'b2'.repeat(18)),
