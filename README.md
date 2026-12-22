@@ -53,7 +53,13 @@ claude plugin install <plugin>@devdigest-ai --scope project
 
 | Плагін | Опис |
 |---|---|
+| [`architecture-review`](plugins/architecture-review) | Агент `architecture-reviewer`: перевіряє зміну на відповідність записаним архітектурним правилам проєкту, лише читання |
+| [`engineering-paved-path`](plugins/engineering-paved-path) | Спільні skills: React, Next.js, Fastify, onion-архітектура, тести, безпека |
 | [`marketplace-tools`](plugins/marketplace-tools) | Створює новий плагін у цьому репозиторії за нашими правилами |
+| [`research-tools`](plugins/research-tools) | Агент `researcher`: відповідає на дослідницьке питання звітом із доказами, лише читання |
+| [`sdd-engineering`](plugins/sdd-engineering) | Spec-driven development: агенти `spec-creator`, `implementation-planner`, `implementer`, `plan-verifier`, skills `run-plan` і `workflow-retro` |
+
+Граф залежностей: `sdd-engineering` → `architecture-review`, `engineering-paved-path`, `research-tools` (`^1.0.0`); `architecture-review` → `engineering-paved-path` (`^1.0.0`). Детальніше в [docs/specs/sdd-plugins.md](docs/specs/sdd-plugins.md).
 
 ## Структура репозиторію
 

@@ -1,0 +1,11 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "Read-only researcher agent: answers a concrete question about the codebase or external docs with an evidence-backed report (path:line or dated URLs).",
+  "author": {
+    "name": "Aleksandr Varnin",
+    "url": "https://github.com/cmrd-senya"
+  },
+  "repository": "https://github.com/cmrd-senya/devdigest-ai-marketplace",
+  "keywords": ["research", "agent", "read-only"]
+}

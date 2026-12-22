@@ -8,11 +8,39 @@
   },
   "plugins": [
     {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Read-only architecture-reviewer agent: checks a diff, module or path against the written architectural rules of the project and reports violations with path:line evidence.",
+      "category": "development",
+      "tags": ["architecture", "review", "agent", "read-only"]
+    },
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills for TypeScript web projects: React, Next.js, Fastify, onion architecture, React Testing Library and web security. A dependency of architecture-review and sdd-engineering.",
+      "category": "development",
+      "tags": ["react", "nextjs", "fastify", "architecture", "testing", "security"]
+    },
+    {
       "name": "marketplace-tools",
       "source": "./plugins/marketplace-tools",
       "description": "Helpers for developing plugins in the devdigest-ai marketplace: scaffold a new plugin that follows the team guidelines.",
       "category": "development",
       "tags": ["marketplace", "scaffolding"]
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "Read-only researcher agent: answers a concrete question about the codebase or external docs with an evidence-backed report (path:line or dated URLs).",
+      "category": "research",
+      "tags": ["research", "agent", "read-only"]
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-driven development pipeline: spec-creator, implementation-planner, implementer and plan-verifier agents, the run-plan skill that executes an approved plan, and workflow-retro that analyses a finished run.",
+      "category": "development",
+      "tags": ["sdd", "spec-driven-development", "specs", "planning", "verification", "agents"]
     }
   ]
 }

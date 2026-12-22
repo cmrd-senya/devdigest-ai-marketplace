@@ -1,0 +1,16 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-driven development pipeline: spec-creator, implementation-planner, implementer and plan-verifier agents, the run-plan skill that executes an approved plan, and workflow-retro that analyses a finished run.",
+  "author": {
+    "name": "Aleksandr Varnin",
+    "url": "https://github.com/cmrd-senya"
+  },
+  "repository": "https://github.com/cmrd-senya/devdigest-ai-marketplace",
+  "keywords": ["sdd", "spec-driven-development", "specs", "planning", "verification", "agents"],
+  "dependencies": [
+    { "name": "architecture-review", "version": "^1.0.0" },
+    { "name": "engineering-paved-path", "version": "^1.0.0" },
+    { "name": "research-tools", "version": "^1.0.0" }
+  ]
+}
