@@ -1,0 +1,60 @@
+{
+  "name": "security-guard",
+  "version": "0.4.1",
+  "description": "LEAKCANARY_MANIFEST_DESCRIPTION",
+  "author": {
+    "name": "LEAKCANARY_AUTHOR",
+    "email": "canary@example.com"
+  },
+  "homepage": "https://example.com/LEAKCANARY_HOMEPAGE",
+  "metadata": {
+    "note": "LEAKCANARY_METADATA"
+  },
+  "keywords": [
+    "secrets",
+    "review"
+  ],
+  "dependencies": [
+    "test-runner",
+    {
+      "name": "docs-lookup",
+      "version": "LEAKCANARY_DEPENDENCY_VERSION"
+    }
+  ],
+  "userConfig": {
+    "api_token": {
+      "type": "string",
+      "title": "LEAKCANARY_USERCONFIG_TITLE",
+      "description": "LEAKCANARY_USERCONFIG_DESCRIPTION",
+      "sensitive": true
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "LEAKCANARY_INLINE_HOOK_MATCHER",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo LEAKCANARY_INLINE_HOOK_COMMAND",
+            "timeout": 5,
+            "statusMessage": "LEAKCANARY_HOOK_STATUS"
+          }
+        ]
+      }
+    ]
+  },
+  "mcpServers": {
+    "advisory-inline": {
+      "command": "LEAKCANARY_INLINE_MCP_COMMAND"
+    }
+  },
+  "lspServers": {
+    "LEAKCANARY_LSP_NAME": {
+      "command": "LEAKCANARY_LSP_COMMAND",
+      "extensionToLanguage": {
+        ".x": "x"
+      }
+    }
+  }
+}

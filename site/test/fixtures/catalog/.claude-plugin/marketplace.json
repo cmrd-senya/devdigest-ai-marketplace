@@ -1,0 +1,68 @@
+{
+  "name": "fixture",
+  "description": "LEAKCANARY_CATALOG_DESCRIPTION",
+  "owner": {
+    "name": "LEAKCANARY_OWNER"
+  },
+  "plugins": [
+    {
+      "name": "custom-paths",
+      "source": "./plugins/custom-paths",
+      "description": "Components declared in plugin.json.",
+      "category": "development",
+      "tags": [
+        "paths"
+      ]
+    },
+    {
+      "name": "docs-lookup",
+      "source": "./plugins/docs-lookup",
+      "description": "Find the right page in project documentation without leaving the session.",
+      "category": "documentation",
+      "tags": [
+        "docs",
+        "lookup"
+      ]
+    },
+    {
+      "name": "marketplace-tools",
+      "source": "./plugins/marketplace-tools",
+      "description": "Helpers for developing plugins in the marketplace: scaffold a new plugin that follows the team guidelines.",
+      "category": "development",
+      "tags": [
+        "marketplace",
+        "scaffolding"
+      ]
+    },
+    {
+      "name": "security-guard",
+      "source": "./plugins/security-guard",
+      "description": "Catch leaked secrets and risky changes before they are committed.",
+      "category": "security",
+      "tags": [
+        "security",
+        "review"
+      ],
+      "engines": {
+        "claude-code": ">=2.1.300",
+        "other": "LEAKCANARY_ENGINES"
+      },
+      "homepage": "https://example.com/LEAKCANARY_ENTRY_HOMEPAGE",
+      "author": {
+        "name": "LEAKCANARY_ENTRY_AUTHOR"
+      },
+      "internalNote": "LEAKCANARY_ENTRY_UNKNOWN"
+    },
+    {
+      "name": "test-runner",
+      "source": "./plugins/test-runner",
+      "description": "Run the project test suite and explain what failed. <img src=x onerror=\"document.title='xss'\"> <b>bold</b>",
+      "category": "testing",
+      "tags": [
+        "test",
+        "coverage",
+        "ci"
+      ]
+    }
+  ]
+}

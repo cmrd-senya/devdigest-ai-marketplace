@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "advisory-db": {
+      "command": "LEAKCANARY_MCP_COMMAND",
+      "args": [
+        "LEAKCANARY_MCP_ARG"
+      ],
+      "env": {
+        "LEAKCANARY_MCP_ENV_NAME": "LEAKCANARY_MCP_ENV_VALUE"
+      }
+    },
+    "advisory-http": {
+      "type": "http",
+      "url": "https://example.com/LEAKCANARY_MCP_URL",
+      "headers": {
+        "X-Test": "LEAKCANARY_MCP_HEADER"
+      }
+    }
+  }
+}

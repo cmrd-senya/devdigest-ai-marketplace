@@ -1,0 +1,45 @@
+{
+  "name": "custom-paths",
+  "version": "1.0.0",
+  "skills": [
+    "./extra-skills/",
+    "./single/"
+  ],
+  "commands": {
+    "status": {
+      "source": "./cmd/status.md"
+    },
+    "about": {
+      "content": "LEAKCANARY_INLINE_COMMAND",
+      "description": "Describe this plugin."
+    }
+  },
+  "agents": [
+    "./people/helper.md"
+  ],
+  "hooks": [
+    "./config/hooks.json",
+    {
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "echo ok",
+              "timeout": 5,
+              "statusMessage": "LEAKCANARY_HOOK_STATUS"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mcpServers": [
+    "./config/mcp.json",
+    {
+      "inline-server": {
+        "command": "ok"
+      }
+    }
+  ]
+}

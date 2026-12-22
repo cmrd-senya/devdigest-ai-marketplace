@@ -1,0 +1,29 @@
+---
+import '@fontsource-variable/geologica/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import { REPO_URL } from '../lib/format.js';
+
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`}>
+<noscript><style is:inline>.js-only{display:none!important}</style></noscript>
+</head>
+<body>
+<header class="wrap site-header">
+<a class="brand" href={base}>devdigest-ai</a>
+<a class="tap" href={REPO_URL} target="_blank" rel="noopener">Репозиторій на GitHub</a>
+</header>
+<slot />
+</body>
+</html>

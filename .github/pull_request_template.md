@@ -9,4 +9,5 @@
 - [ ] The version in `plugins/<name>/.claude-plugin/plugin.json` is bumped (SemVer, see `docs/RELEASES.md`)
 - [ ] `plugins/<name>/CHANGELOG.md` has a section for the new version
 - [ ] `README.md` of the plugin describes new or changed skills, agents, hooks and settings
+- [ ] Names, descriptions and tags contain no internal information (clients, internal systems, addresses): they are published on the public catalog site
 - [ ] Hooks, MCP servers and scripts were reviewed against `docs/SECURITY.md`; no secrets in the diff

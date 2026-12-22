@@ -2,6 +2,8 @@
 
 Приватний каталог плагінів Claude Code команди DevDigest. Тут лежать skills, агенти, хуки та MCP-конфігурації, якими ми користуємося спільно.
 
+**[Сайт каталогу](https://cmrd-senya.github.io/devdigest-ai-marketplace/)**: пошук плагінів, skills, агентів, хуків і MCP-серверів.
+
 ## Встановлення
 
 ### 1. Доступ до приватного репозиторію
@@ -60,7 +62,9 @@ claude plugin install <plugin>@devdigest-ai --scope project
 plugins/<name>/                   код компонентів кожного плагіна
 docs/                             правила: структура, безпека, релізи
 scripts/check-plugins.sh          перевірки, які запускає CI
+site/                             сайт каталогу, не є плагіном
 .github/workflows/validate.yml    CI на кожен pull request
+.github/workflows/site.yml        збірка й публікація сайту
 ```
 
 ## Документація

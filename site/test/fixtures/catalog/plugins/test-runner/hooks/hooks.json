@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo ok",
+            "timeout": 5,
+            "statusMessage": "LEAKCANARY_HOOK_STATUS"
+          }
+        ]
+      }
+    ]
+  }
+}

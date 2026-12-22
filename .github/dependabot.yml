@@ -5,3 +5,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+
+  # The catalog site. It is not part of any plugin.
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: monthly

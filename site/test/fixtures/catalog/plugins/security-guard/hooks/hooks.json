@@ -1,0 +1,36 @@
+{
+  "description": "LEAKCANARY_HOOKS_DESCRIPTION",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "LEAKCANARY_HOOK_MATCHER",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo LEAKCANARY_HOOK_COMMAND",
+            "timeout": 5,
+            "statusMessage": "LEAKCANARY_HOOK_STATUS"
+          },
+          {
+            "type": "command",
+            "command": "echo LEAKCANARY_HOOK_COMMAND_2",
+            "timeout": 5,
+            "statusMessage": "LEAKCANARY_HOOK_STATUS"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo LEAKCANARY_HOOK_COMMAND_3",
+            "timeout": 5,
+            "statusMessage": "LEAKCANARY_HOOK_STATUS"
+          }
+        ]
+      }
+    ]
+  }
+}

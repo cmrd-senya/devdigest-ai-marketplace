@@ -13,3 +13,9 @@ gitleaks
 gitleaks_*.tar.gz
 
 .DS_Store
+
+# Catalog site
+site/node_modules/
+site/dist/
+site/.astro/
+site/src/data/catalog.json
