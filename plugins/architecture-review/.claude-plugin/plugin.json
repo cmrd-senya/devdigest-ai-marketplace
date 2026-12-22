@@ -1,0 +1,14 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Read-only architecture-reviewer agent: checks a diff, module or path against the written architectural rules of the project and reports violations with path:line evidence.",
+  "author": {
+    "name": "Aleksandr Varnin",
+    "url": "https://github.com/cmrd-senya"
+  },
+  "repository": "https://github.com/cmrd-senya/devdigest-ai-marketplace",
+  "keywords": ["architecture", "review", "agent", "read-only"],
+  "dependencies": [
+    { "name": "engineering-paved-path", "version": "^1.0.0" }
+  ]
+}

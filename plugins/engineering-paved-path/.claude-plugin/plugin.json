@@ -1,0 +1,11 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Shared engineering skills for TypeScript web projects: React, Next.js, Fastify, onion architecture, React Testing Library and web security. A dependency of architecture-review and sdd-engineering.",
+  "author": {
+    "name": "Aleksandr Varnin",
+    "url": "https://github.com/cmrd-senya"
+  },
+  "repository": "https://github.com/cmrd-senya/devdigest-ai-marketplace",
+  "keywords": ["skills", "react", "nextjs", "fastify", "architecture", "testing", "security"]
+}
