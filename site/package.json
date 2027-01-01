@@ -14,7 +14,7 @@
     "check:leaks": "node scripts/check-leaks.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/geologica": "5.3.1",
+    "@fontsource-variable/geologica": "6.0.1",
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "astro": "7.5.3",
     "minisearch": "7.2.0",
